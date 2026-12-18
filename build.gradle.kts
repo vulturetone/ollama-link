@@ -6,12 +6,17 @@ plugins {
 }
 
 group = "io.github.vulturetone"
-version = "0.1.0"
+version = providers.gradleProperty("pluginVersion").get()
+
+// Compile against the CLion installed by Toolbox when it exists (override with -PplatformPath=<ide dir>);
+// CI, and machines without it, download CLion platformVersion.
+val localClion = File(System.getProperty("user.home"), ".local/share/JetBrains/Toolbox/apps/clion")
+val platformPath: String? = providers.gradleProperty("platformPath").orNull
+    ?: localClion.absolutePath.takeIf { !providers.environmentVariable("CI").isPresent && File(localClion, "product-info.json").exists() }
 
 dependencies {
     intellijPlatform {
-        // Compiled against the installed CLion.
-        local(providers.gradleProperty("platformPath").orElse(System.getProperty("user.home") + "/.local/share/JetBrains/Toolbox/apps/clion"))
+        if (platformPath != null) local(platformPath) else clion(providers.gradleProperty("platformVersion"))
     }
 }
 
