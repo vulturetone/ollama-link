@@ -23,8 +23,14 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v6
 
+      - name: Test
+        run: ./gradlew test
+
       - name: Build
         run: ./gradlew buildPlugin
+
+      - name: Verify
+        run: ./gradlew verifyPlugin
 
       - name: Upload plugin
         uses: actions/upload-artifact@v7
