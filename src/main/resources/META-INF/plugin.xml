@@ -1,0 +1,16 @@
+<idea-plugin>
+  <id>io.github.vulturetone.ollamalink</id>
+  <name>Ollama Link</name>
+  <vendor url="https://github.com/vulturetone/ollama-link">vulturetone</vendor>
+  <description><![CDATA[
+    <p>Inline (ghost text) code completion from a local Ollama instance, using fill-in-the-middle.
+    Works in any language. Configure under Settings | Tools | Ollama Link.</p>
+  ]]></description>
+  <depends>com.intellij.modules.platform</depends>
+  <depends>com.intellij.modules.lang</depends>
+  <extensions defaultExtensionNs="com.intellij">
+    <inline.completion.provider implementation="io.github.vulturetone.ollamalink.OllamaCompletionProvider" order="first"/>
+    <applicationConfigurable parentId="tools" instance="io.github.vulturetone.ollamalink.OllamaLinkConfigurable"
+                             id="io.github.vulturetone.ollamalink" displayName="Ollama Link"/>
+  </extensions>
+</idea-plugin>
