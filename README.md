@@ -11,6 +11,10 @@ fill-in-the-middle request, so it works in any language and needs no cloud accou
 - Built and tested against CLion 2026.3.2 (build 263.9005). The inline completion API changes between
   platform releases, so rebuild against a newer IDE before expecting it to load.
 
+## License
+
+MIT, see [LICENSE](LICENSE).
+
 ## Build and install
 
 ```bash
