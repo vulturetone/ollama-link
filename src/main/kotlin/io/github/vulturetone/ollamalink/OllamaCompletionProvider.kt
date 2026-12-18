@@ -42,7 +42,8 @@ class OllamaCompletionProvider : InlineCompletionProvider {
             return InlineCompletionSuggestion.Empty
         }
 
-        val text = (if (settings.singleLine) completion.substringBefore('\n') else completion).trimEnd()
+        val line = (if (settings.singleLine) completion.substringBefore('\n') else completion).trimEnd()
+        val text = CompletionText.trimOverlap(line, suffix.substringBefore('\n'))
         if (text.isBlank()) return InlineCompletionSuggestion.Empty
         return InlineCompletionSingleSuggestion.build { emit(InlineCompletionGrayTextElement(text)) }
     }
