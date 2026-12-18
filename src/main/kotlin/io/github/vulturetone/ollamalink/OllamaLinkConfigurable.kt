@@ -53,6 +53,14 @@ class OllamaLinkConfigurable : BoundConfigurable("Ollama Link") {
                 status = label("").component
             }
             row { comment("Must support fill-in-the-middle, e.g. qwen2.5-coder, starcoder2, codellama") }
+            row {
+                checkBox("Single-line suggestions").bindSelected(s::singleLine)
+                    .comment("Completes the rest of the current line only; nothing is suggested when the next token would be a newline")
+            }
+            row("Stop tokens:") {
+                textArea().applyToComponent { rows = 3 }.columns(30).bindText(s::stopTokens)
+                    .comment("One per line; \\n is a newline. Generation stops at the first match, e.g. // to never suggest a comment")
+            }
             row("Debounce (ms):") { intTextField(0..5000).bindIntText(s::debounceMs) }
             row("Max tokens:") { intTextField(1..2048).bindIntText(s::maxTokens) }
             row("Context (chars before caret):") { intTextField(200..64000).bindIntText(s::contextChars).comment("0.25 x this value is used as a suffix") }

@@ -16,6 +16,9 @@ class OllamaLinkSettings : PersistentStateComponent<OllamaLinkSettings.Data> {
         var debounceMs: Int = 180
         var maxTokens: Int = 96
         var contextChars: Int = 4000
+        var singleLine: Boolean = true
+        /** One stop token per line; `\n` stands for a newline. */
+        var stopTokens: String = ""
     }
 
     private var data = Data()

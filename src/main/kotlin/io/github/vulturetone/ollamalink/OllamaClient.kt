@@ -14,8 +14,16 @@ object OllamaClient {
     private val http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(3)).build()
     private val gson = Gson()
 
+    /** The configured stop tokens, plus a newline in single-line mode so Ollama stops generating at the end of the line. */
+    fun stopTokens(settings: OllamaLinkSettings.Data): List<String> {
+        val stops = settings.stopTokens.lines().map { it.replace("\\n", "\n") }.filter { it.isNotEmpty() }
+        return if (settings.singleLine && "\n" !in stops) stops + "\n" else stops
+    }
+
     /** Fill-in-the-middle request. Cancelling the calling coroutine cancels the HTTP request. */
     suspend fun complete(settings: OllamaLinkSettings.Data, prefix: String, suffix: String): String {
+        val options = mutableMapOf<String, Any>("num_predict" to settings.maxTokens, "temperature" to 0.2)
+        stopTokens(settings).takeIf { it.isNotEmpty() }?.let { options["stop"] = it }
         val body = gson.toJson(
             mapOf(
                 "model" to settings.model,
@@ -23,7 +31,7 @@ object OllamaClient {
                 "suffix" to suffix,
                 "stream" to false,
                 "keep_alive" to "30m",
-                "options" to mapOf("num_predict" to settings.maxTokens, "temperature" to 0.2),
+                "options" to options,
             )
         )
         val request = HttpRequest.newBuilder(URI.create(settings.url.trimEnd('/') + "/api/generate"))
