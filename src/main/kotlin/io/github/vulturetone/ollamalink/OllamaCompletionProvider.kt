@@ -62,7 +62,7 @@ class OllamaCompletionProvider : InlineCompletionProvider {
         val suffix = context.suffix
 
         val completion = try {
-            OllamaClient.complete(settings, prefix, suffix)
+            OllamaClient.complete(settings, LanguagePrimer.apply(request.file.name, prefix), suffix)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
