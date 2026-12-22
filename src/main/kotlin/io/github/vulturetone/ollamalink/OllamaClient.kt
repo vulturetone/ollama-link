@@ -28,7 +28,8 @@ object OllamaClient {
             mapOf(
                 "model" to settings.model,
                 "prompt" to prefix,
-                "suffix" to suffix,
+                // With an empty suffix Ollama switches to the chat template and answers in prose and markdown.
+                "suffix" to suffix.ifEmpty { "\n" },
                 "stream" to false,
                 "keep_alive" to "30m",
                 "options" to options,

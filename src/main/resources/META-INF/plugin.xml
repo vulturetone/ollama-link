@@ -13,4 +13,8 @@
     <applicationConfigurable parentId="tools" instance="io.github.vulturetone.ollamalink.OllamaLinkConfigurable"
                              id="io.github.vulturetone.ollamalink" displayName="Ollama Link"/>
   </extensions>
+  <applicationListeners>
+    <listener class="io.github.vulturetone.ollamalink.SuggestionRestorer$CommandWatcher"
+              topic="com.intellij.openapi.command.CommandListener"/>
+  </applicationListeners>
 </idea-plugin>

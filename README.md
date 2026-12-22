@@ -2,7 +2,8 @@
 
 Inline (ghost text) code completion for JetBrains IDEs, served by a local [Ollama](https://ollama.com)
 instance. It sends the text before and after the caret to Ollama's `/api/generate` as a
-fill-in-the-middle request, so it works in any language and needs no cloud account.
+fill-in-the-middle request, so it works in any language and needs no cloud account. In `.odin` files a short Odin example is sent
+first, so small models answer in Odin rather than Go.
 
 - Tab accepts the suggestion. Typing again cancels the in-flight request.
 - Settings under Tools | Ollama Link: URL, model (picked from the models your Ollama has pulled),
