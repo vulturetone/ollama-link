@@ -1,6 +1,7 @@
 import org.jetbrains.intellij.platform.gradle.IntelliJPlatformType
 import org.jetbrains.intellij.platform.gradle.tasks.VerifyPluginTask.FailureLevel
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.dsl.JvmDefaultMode
 
 plugins {
     kotlin("jvm") version "2.4.21"
@@ -32,15 +33,15 @@ java {
 kotlin {
     compilerOptions {
         jvmTarget = JvmTarget.JVM_21
+        // Without this, Kotlin copies every default method of a platform interface into the implementing class, so the
+        // plugin appears to override internal and experimental methods it never touches.
+        jvmDefault = JvmDefaultMode.NO_COMPATIBILITY
     }
 }
 
 intellijPlatform {
     pluginVerification {
-        // Kotlin generates an override of InlineCompletionProvider.isEditorTypeSupported (an @Internal default method
-        // of a Kotlin interface) in every implementing class. The plugin does not use it, so internal API usage is
-        // reported but does not fail the build.
-        failureLevel = FailureLevel.entries.filterNot { it == FailureLevel.INTERNAL_API_USAGES || it.name == "NONE" }
+        failureLevel = FailureLevel.entries.filterNot { it.name == "NONE" }
         ides {
             if (localPlatform != null) local(localPlatform) else create(IntelliJPlatformType.CLion, providers.gradleProperty("platformVersion").get())
         }

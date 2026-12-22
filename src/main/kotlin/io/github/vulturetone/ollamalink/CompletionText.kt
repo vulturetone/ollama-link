@@ -19,5 +19,17 @@ object CompletionText {
         return completion
     }
 
+    /**
+     * Compares the caret line before ([oldBefore], [oldAfter]) and after ([newBefore], [newAfter]) an edit the user did
+     * not make. If the only change is spaces or tabs removed right before the caret, such as a formatter stripping the
+     * space just typed, returns the removed text ("" when the line is unchanged). Otherwise returns null. Trailing
+     * whitespace after the caret is ignored, since a formatter may strip that too.
+     */
+    fun whitespaceRemovedBeforeCaret(oldBefore: String, oldAfter: String, newBefore: String, newAfter: String): String? {
+        if (oldAfter.trimEnd() != newAfter.trimEnd() || !oldBefore.startsWith(newBefore)) return null
+        val removed = oldBefore.substring(newBefore.length)
+        return removed.takeIf { r -> r.all { it == ' ' || it == '\t' } }
+    }
+
     private fun Char.isWordChar() = isLetterOrDigit() || this == '_'
 }
